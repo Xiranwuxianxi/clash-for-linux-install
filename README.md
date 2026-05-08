@@ -53,7 +53,7 @@ Global Options:
 
 💡`clashon` 同 `clashctl on`，`Tab` 补全更方便！
 
-##🌐 网络代理配置 (Network Proxy)
+## 🌐 网络代理配置 (Network Proxy)
 本工具在执行 clashon 时会自动设置系统环境变量，使终端流量走代理。但在某些特殊环境下（如非交互式 Shell 或特定应用），你可能需要了解以下配置：
 
 1. 自动与手动切换

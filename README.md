@@ -53,6 +53,27 @@ Global Options:
 
 💡`clashon` 同 `clashctl on`，`Tab` 补全更方便！
 
+##🌐 网络代理配置 (Network Proxy)
+本工具在执行 clashon 时会自动设置系统环境变量，使终端流量走代理。但在某些特殊环境下（如非交互式 Shell 或特定应用），你可能需要了解以下配置：
+
+1. 自动与手动切换
+自动模式：执行 clashon 后，脚本会自动向当前 Session 注入 http_proxy 等变量。
+
+手动校验：若需确认代理是否生效，可使用：
+
+Bash
+curl -I https://www.google.com
+#### 若返回 HTTP/2 200 或 HTTP/1.1 200，说明代理成功
+2. 环境变量参考
+如果你需要在其他脚本或程序中手动指定代理，请参考以下默认配置：
+
+Bash
+export http_proxy="http://127.0.0.1:7890"
+export https_proxy="http://127.0.0.1:7890"
+#### 排除本地流量（防止内网访问失败）
+export no_proxy="localhost,127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+注意：端口 7890 为默认值。若安装时因端口占用被随机分配了新端口，请通过 clashctl status 查看实际端口。
+
 ### 优雅启停
 
 ```bash
@@ -160,6 +181,9 @@ $ clashtun on
 - 原理：[clash-verge-rev](https://www.clashverge.dev/guide/term.html#tun)、 [clash.wiki](https://clash.wiki/premium/tun-device.html)。
 - 若订阅中的节点 `server` 使用域名，默认 `mixin.yaml` 已预置 `proxy-server-nameserver`，可避免开启 `Tun` + `fake-ip` 后节点域名被解析为 fake-ip 而导致代理握手失败；如使用自定义 DNS 配置，建议保留该项，并在必要时再配合 `fake-ip-filter`。
 - 注意事项：[#100](https://github.com/nelvko/clash-for-linux-install/issues/100#issuecomment-2782680205)
+
+
+
 
 ## 🗑️ 卸载
 
